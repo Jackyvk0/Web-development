@@ -11,8 +11,7 @@
    <div id="container">
 
       <div id="header">
-         <h1>De Gamehoek</h1>
-
+<?php include "includes/header.php"; ?>
       </div>
 
       <div id="content">
@@ -25,13 +24,10 @@
                <p class="prijs">&euro; 499.99</p>
                <p>De Nintendo Switch 2 in zwart is de hybride console van Nintendo die een ultieme gamebeleving biedt.
                   Je speelt op het grote Full HD-touchscreen of op je tv via de dock.</p>
-               <a href="bestellen.html" class="knop">Bestellen</a>
+               <a href="bestellen.php" class="knop">Bestellen</a>
             </div>
          </div>
-
-         <div id="footer"><a href="Algemene_voorwaarden.html">Algemene voorwaarden</a></div>
-         <div id="footer">&copy; 2026, De GameHoek </div>
-
+<?php include "includes/footer.php"; ?>
       </div>
 </body>
 

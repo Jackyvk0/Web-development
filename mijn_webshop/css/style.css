@@ -103,6 +103,58 @@ body {
     padding: 20px;
 }
 
+/* Formulier: maximaal 400px breed */
+.formulier,
+.detail:has(.veld) {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 20px auto 0;
+    text-align: left;
+    gap: 0;
+}
+
+/* Elk veldje label boven het invoervak, ruimte eronder */
+.veld {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.veld label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    /* label op een eigen regel */
+}
+
+/* Alle invoervelden even breed */
+.veld input,
+.veld select {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Checkbox op de bestelpagina niet over de volle breedte uitrekken */
+.veld input[type="checkbox"] {
+    display: inline-block;
+    width: auto;
+    padding: 0;
+    margin-right: 8px;
+}
+
+/* Geef de verzendknop geen rand en zet de cursor op een handje: */
+input.knop {
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
 
 /* De onderkant van de pagina, met donkere kleur en de algemene voorwaarden */
 #footer {

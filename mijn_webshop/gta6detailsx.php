@@ -11,12 +11,11 @@
     <div id="container">
 
         <div id="header">
-            <h1>De Gamehoek</h1>
-
+<?php include "includes/header.php"; ?>
         </div>
 
         <div id="content">
-            <a href="index.html">&larr; Terug naar begin pagina</a>
+            <a href="index.php">&larr; Terug naar begin pagina</a>
 
             <div class="detail">
                 <img src="images/gta6_sx.webp" alt="Gta6voordexboxseriessenx">
@@ -24,13 +23,10 @@
                     <h2>Grand Theft Auto VI</h2>
                     <p class="prijs">&euro; 79.99</p>
                     <p>Grand Theft Auto VI is de nieuwste en grootste entree in de GTA serie.</p>
-                    <a href="bestellen.html" class="knop">Bestellen</a>
+                    <a href="bestellen.php" class="knop">Bestellen</a>
                 </div>
             </div>
-
-            <div id="footer"><a href="Algemene_voorwaarden.html">Algemene voorwaarden</a></div>
-            <div id="footer">&copy; 2026, De GameHoek </div>
-
+<?php include "includes/footer.php"; ?>
         </div>
 </body>
 

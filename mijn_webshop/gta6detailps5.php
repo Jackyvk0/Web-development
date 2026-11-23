@@ -13,14 +13,13 @@
 
         <!-- De header/voorkant van de tekst is Gamehoek -->
         <div id="header">
-            <h1>De Gamehoek</h1>
-
+<?php include "includes/header.php"; ?>
         </div>
 
         <div id="content">
 
             <!-- Als je hierop klikt, ga je terug naar het beginpagina -->
-            <a href="index.html">&larr; Terug naar begin pagina</a>
+            <a href="index.php">&larr; Terug naar begin pagina</a>
 
             <div class="detail">
 
@@ -34,14 +33,12 @@
                     <!-- Beschrijving -->
                     <p>Grand Theft Auto VI is de nieuwste en grootste entree in de GTA serie.</p>
                     <!-- Als je hierop klikt, ga je naar de bestel pagina -->
-                    <a href="bestellen.html" class="knop">Bestellen</a>
+                    <a href="bestellen.php" class="knop">Bestellen</a>
                 </div>
             </div>
 
             <!-- De algemene voorwaarden en de copyright -->
-            <div id="footer"><a href="Algemene_voorwaarden.html">Algemene voorwaarden</a></div>
-            <div id="footer">&copy; 2026, De GameHoek </div>
-
+<?php include "includes/footer.php"; ?>
         </div>
 </body>
 

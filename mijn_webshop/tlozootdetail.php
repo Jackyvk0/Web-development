@@ -11,12 +11,12 @@
     <div id="container">
 
         <div id="header">
-            <h1>De Gamehoek</h1>
+<?php include "includes/header.php"; ?>
 
         </div>
 
         <div id="content">
-            <a href="index.html">&larr; Terug naar begin pagina</a>
+            <a href="index.php">&larr; Terug naar begin pagina</a>
 
             <div class="detail">
                 <img src="images/tlozoot_ns2.webp" alt="Thelegendofzelda:ocarinaoftimevoordenintendoswitch2">
@@ -26,13 +26,10 @@
                     <p>The Legend of Zelda: Ocarina of Time is een actie-avonturenspel dat is ontwikkeld en uitgegeven
                         door Nintendo voor de Switch 2. Het computerspel verscheen op 5 november 2026 en is een remake
                         van het gelijknamige spel uit 1998.</p>
-                    <a href="bestellen.html" class="knop">Bestellen</a>
+                    <a href="bestellen.php" class="knop">Bestellen</a>
                 </div>
             </div>
-
-            <div id="footer"><a href="Algemene_voorwaarden.html">Algemene voorwaarden</a></div>
-            <div id="footer">&copy; 2026, De GameHoek </div>
-
+<?php include "includes/footer.php"; ?>
         </div>
 </body>
 
