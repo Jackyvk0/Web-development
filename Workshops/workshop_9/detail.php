@@ -1,42 +1,29 @@
-<!DOCTYPE html>
-<html lang="nl">
+<?php
+include "includes/db.php";
+// Het id uit de link: detail.php?id=2 geeft 2
+$id = $_GET['id'] ?? 0;
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SneakerSpot | Nike Air Max 90</title>
-<link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-
-    <div id="container">
-
-        <div id="header">
+// Haal het product met dit id uit de database
+$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
+?>
 <?php include "includes/header.php"; ?>
+
+<a href="index.php">&larr; Terug naar alle sneakers</a>
+
+<?php if ($product) { ?>
+    <div class="detail">
+        <img src="images/<?php echo$product['afbeelding']; ?>" alt="<?php echo$product['naam']; ?>">
+        <div class="info">
+            <h2><?php echo $product['naam']; ?></h2>
+            <p class="prijs">&euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?></p>
+            <p><?php echo $product['omschrijving']; ?></p>
+            <a href="bestellen.php?id=<?php echo$product['id']; ?>" class="knop">Bestellen</a>
         </div>
-
-        <div id="content">
-            <a href="index.php">&larr; Terug naar alle sneakers</a>
-
-            <div class="detail">
-                <img src="images/airmax90.png" alt="Nike Air Max 90">
-                <div class="info">
-                    <h2>Nike Air Max 90</h2>
-                    <p class="prijs">&euro; 149,99</p>
-                    <p>De Nike Air Max 90 is een klassieker uit 1990, met zichtbare Air-demping in de hak. Comfortabel
-                        voor de hele dag.</p>
-                    <a href="bestellen.php" class="knop">Bestellen</a>
-                </div>
-            </div>
-
-        </div>
-
     </div>
-        <?php include "includes/footer.php"; ?>
+<?php } else { ?>
+    <p>Dit product bestaat niet.</p>
+<?php } ?>
 
-
-</body>
-
-</html>
+<?php include "includes/footer.php"; ?>
