@@ -10,7 +10,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-
 }
 
 /* Maak de menu knop zonder bolletjes */
@@ -18,6 +17,7 @@
     display: flex;
     gap: 20px;
     list-style: none;
+    justify-content: flex-end;
     /* geen bolletjes */
 }
 
@@ -32,7 +32,8 @@ body {
     font-family: Arial, sans-serif;
     color: #333333;
     margin: 0;
-
+    display: flex;
+    flex-direction: column;
 }
 
 /* Dit is het lijst dat de producten onder elkaar komen en dat er een gat tussen elk product zit */
@@ -59,7 +60,6 @@ body {
     border-radius: 4px;
 }
 
-
 /* Geef elke prijs een kleur met een dikkere font en weight */
 .prijs {
     color: #180802;
@@ -81,15 +81,15 @@ body {
 .detail {
     display: flex;
     gap: 30px;
-    margin-top: 20px;
+    margin: 20px 0 0;
 }
 
 /* Dit geeft elke product zoals in de detail pagina ongeveer hetzelfde als de voorpagina, een width van 450px en border van 8 px */
 .detail img {
     width: 450px;
     border-radius: 8px;
+    display: block;
 }
-
 
 /* Als je over de bekijk knop hovert wordt ie iets donkerder */
 .knop:hover {
@@ -101,6 +101,14 @@ body {
     background-color: #efeaea;
     text-align: center;
     padding: 20px;
+    flex: 1;
+}
+
+/* Terug naar begin pagina links uitlijnen */
+#content>a:first-child,
+.terug-link {
+    display: block;
+    text-align: left;
 }
 
 /* Formulier: maximaal 400px breed */
@@ -155,11 +163,11 @@ input.knop {
     cursor: pointer;
 }
 
-
 /* De onderkant van de pagina, met donkere kleur en de algemene voorwaarden */
 #footer {
     background-color: #979292;
     color: #efeaea;
     padding: 20px;
     text-align: center;
+    margin-top: auto;
 }

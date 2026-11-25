@@ -1,20 +1,6 @@
-<!DOCTYPE html>
-<html lang="nl">
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- De titel -->
-  <title>📺De GameHoek</title>
-  <link rel="stylesheet" href="css/style.css" </head>
-
-<body>
-  <div id="container">
-
-    <!-- De voortekst bovenin de pagina + logo (later) en de "producten", "contact" en "over ons" knoppen -->
-    <div id="header">
 <?php include "includes/header.php"; ?>
-    </div>
+
 
     <!-- Tekst dat aan geeft de populaire producten van nu -->
     <div id="content">
@@ -93,7 +79,7 @@
           <div class="prijs">
             <p>&euro; 765,99</p>
           </div>
-          <a href="ps5contwitdetail.php" class="knop">Bekijk</a>
+          <a href="ps5discdetail.php" class="knop">Bekijk</a>
         </div>
 
         <!-- Mario kart 8 Deluxe voor nintendo switch + link en prijs -->

@@ -1,16 +1,3 @@
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📺De GameHoek</title>
-    <link rel="stylesheet" href="css/style.css" </head>
-
-<body>
-    <div id="container">
-
-        <div id="header">
 <?php include "includes/header.php"; ?>
         </div>
 
@@ -22,12 +9,8 @@
                 <div class="info">
                     <h2>Grand Theft Auto VI</h2>
                     <p class="prijs">&euro; 79.99</p>
-                    <p>Grand Theft Auto VI is de nieuwste en grootste entree in de GTA serie.</p>
+                    <p>Keer terug naar Vice City als Lucia en Jason in Grand Theft Auto VI voor de PlayStation 5. Ontdek het dag- en nachtleven van Vice City en de staat Leonida, die allebei gebaseerd zijn op Florida. Pak een jetski bij het strand, spot alligators in de moerassen of rij in een monstertruck door de straten van Vice City. GTA VI is groter dan ooit, waarbij bekende thema's terugkomen in de game. Zo speelt social media een grote rol met een eigen X en TikTok versie. Je speelt GTA 6 met maximaal 1 speler.</p>
                     <a href="bestellen.php" class="knop">Bestellen</a>
                 </div>
             </div>
 <?php include "includes/footer.php"; ?>
-        </div>
-</body>
-
-</html>

@@ -1,16 +1,3 @@
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Gamehoek + de titel van het spel -->
-    <title>📺De GameHoek | Bestellen</title>
-    <link rel="stylesheet" href="css/style.css" </head>
-
-<body>
-    <div id="container">
-
         <!-- De header/voorkant van de tekst is Gamehoek -->
 <?php include "includes/header.php"; ?>
         </div>
@@ -58,7 +45,3 @@
 
         <!-- De algemene voorwaarden en de copyright -->
 <?php include "includes/footer.php"; ?>
-    </div>
-</body>
-
-</html>

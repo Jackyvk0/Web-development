@@ -1,17 +1,12 @@
-<!DOCTYPE html>
-<html lang="nl">
+<?php include "includes/header.php"; ?>
+        </div>
+        <div id="content">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algemene voorwaarden</title>
-</head>
+            <!-- Als je hierop klikt, ga je terug naar het beginpagina -->
+            <a href="index.php">&larr; Terug naar begin pagina</a>
 
-<body>
-    Algemene voorwaarden
-
-    Lorem ipsum dolor sit amet consectetur adipisicing elit. Est doloribus facere, illum quam ducimus quasi quia
-    distinctio minima nulla iusto pariatur nisi magnam, excepturi, id tempora itaque delectus veniam harum.
-</body>
-
-</html>
+Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius temporibus placeat soluta molestias, hic consequatur velit possimus aspernatur ad odio laborum consequuntur praesentium nesciunt repellendus. Perspiciatis voluptatibus delectus maxime nisi!
+                </div>
+            </div>
+            <!-- De algemene voorwaarden en de copyright -->
+<?php include "includes/footer.php"; ?>

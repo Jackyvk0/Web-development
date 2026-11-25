@@ -13,12 +13,7 @@
     <div id="container">
 
         <div id="header">
-            <h1>Sneakerspot</h1>
-            <ul id="menu">
-                <li><a href="index.php">Producten</a></li>
-                <li><a href="#">Over ons</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
+<?php include "includes/header.php"; ?>
         </div>
 
         <div id="content">
@@ -37,7 +32,7 @@
 
         </div>
 
-        <div id="footer">&copy; 2026, Sneakerspots</div>
+        <?php include "includes/footer.php"; ?>
 
     </div>
 

@@ -15,7 +15,7 @@
         <div id="header">
             <h1>Sneakerspot</h1>
             <ul id="menu">
-                <li><a href="index.html">Producten</a></li>
+                <li><a href="index.php">Producten</a></li>
                 <li><a href="#">Over ons</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>

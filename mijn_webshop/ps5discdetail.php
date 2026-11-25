@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Gamehoek + de titel van het spel -->
-    <title>📺De GameHoek | Grand Theft Auto VI, PS5</title>
-    <link rel="stylesheet" href="css/style.css" </head>
-
-<body>
-    <div id="container">
-
-        <!-- De header/voorkant van de tekst is Gamehoek -->
-        <div id="header">
 <?php include "includes/header.php"; ?>
         </div>
 
@@ -23,7 +8,7 @@
 
             <div class="detail">
 
-                <!-- Maak de foto gta 6 voor de ps5, en als de foto niet getoont kan worden, laat gta6voordeps5 zien -->
+                <!-- Maak de foto de ps5, en als de foto niet getoont kan worden, laat deps5disceditie zien -->
                 <img src="images/ps5disc.webp" alt="SonyPlayStation5ConsoleMetDisc,wit" >
                 <div class="info">
                     <!-- De tekst boven de foto van het spel -->
@@ -31,7 +16,7 @@
                     <!-- De prijs -->
                     <p class="prijs">&euro; 765.99</p>
                     <!-- Beschrijving -->
-                    <p>Breng de game tot leven in je handen met de Sony Playstation 5 DualSense Draadloze Controller. De DualSense controller heeft haptische feedback, waardoor je bijvoorbeeld voelt wanneer je door de grindbak rijdt in een race game. Ook heeft de controller dynamische triggereffecten, triggers met weerstand die zich aanpassen aan de game die je speelt.</p>
+                    <p>Speel games in hoge kwaliteit met de PlayStation 5 Slim Disc Edition. Deze console is een PS5 Slim. De krachtige grafische processor en snellere SSD geven betere beelden. Ook laden games tot 20 keer sneller. De Disc edition speelt fysieke en digitale games af. Zo speel je ook oude PS4 games en kijk je blu-ray films. Met 1 terabyte opslag bewaar je ongeveer 6 tot 7 grote games. Daardoor maak je sneller ruimte voor nieuwe spellen.</p>
                     <!-- Als je hierop klikt, ga je naar de bestel pagina -->
                     <a href="bestellen.php" class="knop">Bestellen</a>
                 </div>
@@ -39,7 +24,3 @@
 
             <!-- De algemene voorwaarden en de copyright -->
 <?php include "includes/footer.php"; ?>
-        </div>
-</body>
-
-</html>

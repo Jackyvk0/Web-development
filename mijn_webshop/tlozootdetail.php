@@ -1,18 +1,4 @@
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📺De GameHoek | The Legend Of Zelda: Ocarina Of Time, NS2</title>
-    <link rel="stylesheet" href="css/style.css" </head>
-
-<body>
-    <div id="container">
-
-        <div id="header">
 <?php include "includes/header.php"; ?>
-
         </div>
 
         <div id="content">
@@ -30,7 +16,4 @@
                 </div>
             </div>
 <?php include "includes/footer.php"; ?>
-        </div>
-</body>
-
-</html>
+  

@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="nl">
+<?php include "includes/header.php"; ?>
+        </div>
+        <div id="content">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📺De GameHoek | Contact</title>
-</head>
+            <!-- Als je hierop klikt, ga je terug naar het beginpagina -->
+            <a href="index.php">&larr; Terug naar begin pagina</a>
 
-<body>
 
-</body>
-
-</html>
+                </div>
+            </div>
+            <!-- De algemene voorwaarden en de copyright -->
+<?php include "includes/footer.php"; ?>
