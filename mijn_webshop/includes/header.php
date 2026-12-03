@@ -1,3 +1,9 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+$winkelwagenAantal = array_sum($_SESSION['winkelwagen'] ?? []);
+?>
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -8,12 +14,12 @@
 </head>
 <body>
     <div id="container">
-     <!-- De voortekst bovenin de pagina + logo (later) en de "producten", "contact" en "over ons" knoppen -->
-    <div id="header">
-      <h1>De Gamehoek</h1>
-      <ul id="menu">
-        <li><a href="index.php">Producten</a></li>
-        <li><a href="overons.php">Over ons</a></li>
-        <li><a href="contact.php">Contact</a></li>
-      </ul>
-    </div>
+        <div id="header">
+            <h1>De Gamehoek</h1> 
+            <ul id="menu">
+                <li><a href="index.php">Producten</a></li>
+                <li><a href="overons.php">Over ons</a></li>
+                <li><a href="contact.php">Contact</a></li>
+                <li><a href="bestellen.php">Winkelwagen (<?php echo (int) $winkelwagenAantal; ?>)</a></li>
+            </ul>
+        </div>

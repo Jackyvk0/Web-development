@@ -1,27 +1,66 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include "includes/db.php";
 
-// Gegevens uit het formulier
 $voornaam = htmlspecialchars($_POST['voornaam'] ?? '');
-$aantal = (int) ($_POST['aantal'] ?? 1); // (int) maakt er altijd een heel getal van
+$achternaam = htmlspecialchars($_POST['achternaam'] ?? '');
+$email = htmlspecialchars($_POST['email'] ?? '');
 
-// Zoek het bestelde product op in de database
-$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
-$stmt->execute([$_POST['product_id'] ?? 0]);
-$product = $stmt->fetch();
+$cart = $_SESSION['winkelwagen'] ?? [];
+$besteldeProducten = [];
+$totaalBedrag = 0;
+
+if (!empty($cart)) {
+    $ids = array_keys($cart);
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+
+    $stmt = $pdo->prepare("SELECT * FROM producten WHERE id IN ($placeholders)");
+    $stmt->execute($ids);
+    $productenUitDb = $stmt->fetchAll();
+
+    foreach ($productenUitDb as $product) {
+        $aantal = (int) ($cart[$product['id']] ?? 0);
+        if ($aantal > 0) {
+            $subtotaal = $product['prijs'] * $aantal;
+            $totaalBedrag += $subtotaal;
+            $besteldeProducten[] = [
+                'naam' => $product['naam'],
+                'aantal' => $aantal,
+                'subtotaal' => $subtotaal,
+            ];
+        }
+    }
+
+    // Maak de winkelwagen leeg nadat de bestelling is opgehaald
+    unset($_SESSION['winkelwagen']);
+}
 ?>
 <?php include "includes/header.php"; ?>
 
 <h2>Bedankt, <?php echo $voornaam; ?>!</h2>
-<p>Je bestelling van de <strong><?php echo $product['naam']; ?></strong> is ontvangen.</p>
 
-<?php $totaal = $aantal * $product['prijs']; ?>
-<p>
-    Aantal: <?php echo htmlspecialchars($aantal); ?><br>
-    Totaal: &euro; <?php echo number_format($totaal, 2, ',', '.'); ?>
-</p>
+<?php if (empty($besteldeProducten)): ?>
+    <p>Er zijn geen bestelde producten gevonden. <a href="index.php">Terug naar beginscherm</a>.</p>
+<?php else: ?>
+    <p>Je bestelling is ontvangen.</p>
 
-<a href="index.php">&larr; Terug naar beginscherm</a>  
+    <ul>
+        <?php foreach ($besteldeProducten as $item): ?>
+            <li>
+                <strong><?php echo htmlspecialchars($item['naam']); ?></strong>
+                &ndash; <?php echo (int) $item['aantal']; ?>x
+                (&euro; <?php echo number_format($item['subtotaal'], 2, ',', '.'); ?>)
+            </li>
+        <?php endforeach; ?>
+    </ul>
 
+    <p>
+        <strong>Totaal: &euro; <?php echo number_format($totaalBedrag, 2, ',', '.'); ?></strong>
+    </p>
+<?php endif; ?>
+
+<a href="index.php">&larr; Terug naar beginscherm</a>
 
 <?php include "includes/footer.php"; ?>

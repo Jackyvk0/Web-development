@@ -7,7 +7,7 @@ $producten = $pdo->query("SELECT * FROM producten")->fetchAll();
 <?php include "includes/header.php"; ?>
 
 <div id="content">
-<h2>Onze sneakers</h2>
+<h2>Populair</h2>
 <div class="producten">
 
     <?php foreach ($producten as $product) { ?>
