@@ -12,6 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $pdo->prepare("SELECT id FROM producten WHERE id = ?");
     $stmt->execute([$productId]);
 
+    // Haal de product op als je het in je winkelwagen zet en geef het aantal aan
     if ($stmt->fetch()) {
         if (!isset($_SESSION['winkelwagen'])) {
             $_SESSION['winkelwagen'] = [];
@@ -23,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['winkelwagen'][$productId] = $aantal;
         }
     }
-
+// Geef als een product toegevoegd is aan winkelwagen: winkelwagen(1) (Dus +1)
     header("Location: detail.php?id=" . $productId . "&toegevoegd=1");
     exit;
 }

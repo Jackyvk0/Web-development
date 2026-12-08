@@ -7,10 +7,10 @@ $cart = $_SESSION['winkelwagen'] ?? [];
 $productenInWinkelwagen = [];
 $totaalBedrag = 0;
 
-// Als er items in de winkelwagen zitten, haal deze veilig op uit de database
+// Als er items in de winkelwagen zitten, haal deze op uit de database
 if (!empty($cart)) {
     $ids = array_keys($cart);
-    // Maak placeholders voor de SQL IN query (bijv. "?, ?, ?")
+    // Maak placeholders voor de SQL
     $placeholders = implode(',', array_fill(0, count($ids), '?'));
 
     $stmt = $pdo->prepare("SELECT * FROM producten WHERE id IN ($placeholders)");

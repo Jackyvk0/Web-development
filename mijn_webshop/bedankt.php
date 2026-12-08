@@ -4,22 +4,27 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include "includes/db.php";
 
+//Geef de voornaam, achternaam en email door van de volgende pagina, en laat door de htmlspecialchars je de tekst aangeven als een tekst/naam
 $voornaam = htmlspecialchars($_POST['voornaam'] ?? '');
 $achternaam = htmlspecialchars($_POST['achternaam'] ?? '');
 $email = htmlspecialchars($_POST['email'] ?? '');
 
+// variabelen van de winkelwagen en hoeveel bestelde producten, ook is het totaalbedrag 0.
 $cart = $_SESSION['winkelwagen'] ?? [];
 $besteldeProducten = [];
 $totaalBedrag = 0;
 
+// controlleer als de winkelwagen gevuld is
 if (!empty($cart)) {
     $ids = array_keys($cart);
     $placeholders = implode(',', array_fill(0, count($ids), '?'));
 
+    // Producten opzoeken in het database
     $stmt = $pdo->prepare("SELECT * FROM producten WHERE id IN ($placeholders)");
     $stmt->execute($ids);
     $productenUitDb = $stmt->fetchAll();
 
+    // Alle producten geven een aantal aan hoeveel het kost + naam.
     foreach ($productenUitDb as $product) {
         $aantal = (int) ($cart[$product['id']] ?? 0);
         if ($aantal > 0) {
@@ -41,8 +46,11 @@ if (!empty($cart)) {
 
 <h2>Bedankt, <?php echo $voornaam; ?>!</h2>
 
+<!-- als er geen producten in de winkelwagen is, geef dan aan dat er geen producten in de winkelwagen is -->
 <?php if (empty($besteldeProducten)): ?>
     <p>Er zijn geen bestelde producten gevonden. <a href="index.php">Terug naar beginscherm</a>.</p>
+
+    <!-- als er wel producten gevonden zijn en besteld, bestelling is ontvangen. Laat ook via htmlspecialchars de tekst ook daadwerkelijk als tekst uitgevoerd voor de veiligheid. -->
 <?php else: ?>
     <p>Je bestelling is ontvangen.</p>
 
