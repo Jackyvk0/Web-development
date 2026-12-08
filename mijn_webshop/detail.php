@@ -19,9 +19,9 @@ $product = $stmt->fetch();
 <!-- Producten via database in het detailpagina -->
 <?php if ($product) { ?>
 <div class="detail">
-    <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>">
+   <div class="foto"> <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>"> </div>
     <div class="info">
-        <h2><?php echo htmlspecialchars($product['naam']); ?></h2>
+        <h1><?php echo htmlspecialchars($product['naam']); ?></h1>
         <p class="prijs">&euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?></p>
         <p><?php echo nl2br(htmlspecialchars($product['omschrijving'])); ?></p>
         
