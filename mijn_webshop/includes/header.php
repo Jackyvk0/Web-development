@@ -7,7 +7,7 @@ $winkelwagenAantal = array_sum($_SESSION['winkelwagen'] ?? []);
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>👾 Gamehoek</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
