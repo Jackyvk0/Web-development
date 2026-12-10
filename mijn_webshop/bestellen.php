@@ -2,6 +2,16 @@
 include "includes/db.php";
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
+// Product verwijderen uit de winkelwagen als op ✕ is geklikt
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['verwijder_id'])) {
+    $verwijderId = $_POST['verwijder_id'];
+    if (isset($_SESSION['winkelwagen'][$verwijderId])) {
+        unset($_SESSION['winkelwagen'][$verwijderId]);
+    }
+    header("Location: " . $_SERVER['PHP_SELF']);
+    exit;
+}
+
 // Haal de winkelwagen op uit de sessie
 $cart = $_SESSION['winkelwagen'] ?? [];
 $productenInWinkelwagen = [];
@@ -36,6 +46,7 @@ if (!empty($cart)) {
                     <th>Aantal</th>
                     <th>Prijs per stuk</th>
                     <th>Subtotaal</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -49,12 +60,18 @@ if (!empty($cart)) {
                         <td><?php echo (int) $aantal; ?></td>
                         <td>&euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?></td>
                         <td>&euro; <?php echo number_format($subtotaal, 2, ',', '.'); ?></td>
+                        <td style="text-align: right;">
+                            <form method="post" style="display: inline; margin: 0;">
+                                <input type="hidden" name="verwijder_id" value="<?php echo htmlspecialchars($product['id']); ?>">
+                                <button type="submit" title="Verwijder product" style="background: none; border: none; color: #b00020; font-size: 16px; cursor: pointer; padding: 4px 8px;">&times;</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
             <tfoot>
                 <tr>
-                    <td colspan="3" style="text-align: right; font-weight: bold; padding-top: 10px;">Totaalbedrag:</td>
+                    <td colspan="4" style="text-align: right; font-weight: bold; padding-top: 10px;">Totaalbedrag:</td>
                     <td style="font-weight: bold; padding-top: 10px;">&euro; <?php echo number_format($totaalBedrag, 2, ',', '.'); ?></td>
                 </tr>
             </tfoot>
@@ -66,17 +83,17 @@ if (!empty($cart)) {
         <form action="bedankt.php" method="post" class="formulier">
             <div class="detail">
                 <div class="veld">
-                    <label for="voornaam">Voornaam</label>
+                    <label for="voornaam">Voornaam*</label>
                     <input type="text" id="voornaam" name="voornaam" placeholder="Bijvoorbeeld: André" required>
                 </div>
 
                 <div class="veld">
-                    <label for="achternaam">Achternaam</label>
+                    <label for="achternaam">Achternaam*</label>
                     <input type="text" id="achternaam" name="achternaam" placeholder="Bijvoorbeeld: Jansen" required>
                 </div>
 
                 <div class="veld">
-                    <label for="email">E-mailadres</label>
+                    <label for="email">E-mailadres*</label>
                     <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" required>
                 </div>
 
