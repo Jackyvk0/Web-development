@@ -83,17 +83,17 @@ if (!empty($cart)) {
         <form action="bedankt.php" method="post" class="formulier">
             <div class="detail">
                 <div class="veld">
-                    <label for="voornaam">Voornaam</label>
+                    <label for="voornaam">Voornaam*</label>
                     <input type="text" id="voornaam" name="voornaam" placeholder="Bijvoorbeeld: André" required>
                 </div>
 
                 <div class="veld">
-                    <label for="achternaam">Achternaam</label>
+                    <label for="achternaam">Achternaam*</label>
                     <input type="text" id="achternaam" name="achternaam" placeholder="Bijvoorbeeld: Jansen" required>
                 </div>
 
                 <div class="veld">
-                    <label for="email">E-mailadres</label>
+                    <label for="email">E-mailadres*</label>
                     <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" required>
                 </div>
 
